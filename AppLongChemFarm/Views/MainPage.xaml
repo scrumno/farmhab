@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AppLongChemFarm.ViewModels"
+             x:Class="AppLongChemFarm.Views.MainPage"
+             x:DataType="vm:MainViewModel"
+             Title="">
+
+    <Shell.NavBarIsVisible>True</Shell.NavBarIsVisible>
+
+    <ScrollView>
+        <Grid Padding="20,8,20,28" RowSpacing="20" RowDefinitions="Auto,Auto,Auto,*,Auto">
+
+            <!-- Большой заголовок (iOS-style large title) -->
+            <VerticalStackLayout Grid.Row="0" Spacing="4">
+                <Label Text="АО «Дальхимфарм»" Style="{StaticResource LargeTitle}" />
+                <Label Text="{Binding Tagline}" Style="{StaticResource SubtitleLabel}" />
+            </VerticalStackLayout>
+
+            <!-- Hero-карточка с логотипом -->
+            <Border Grid.Row="1" Style="{StaticResource Card}" Padding="24,28">
+                <VerticalStackLayout Spacing="14" HorizontalOptions="Center">
+                    <Border BackgroundColor="{StaticResource PrimarySoft}"
+                            HeightRequest="148" WidthRequest="148"
+                            StrokeThickness="0"
+                            HorizontalOptions="Center">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="36" />
+                        </Border.StrokeShape>
+                        <Image Source="logo.svg" HeightRequest="100" WidthRequest="100" Aspect="AspectFit" />
+                    </Border>
+                    <Label Text="Добро пожаловать"
+                           FontSize="20" FontAttributes="Bold"
+                           TextColor="{StaticResource TextColor}"
+                           HorizontalOptions="Center" />
+                    <Label Text="Это краткий курс адаптации сотрудника. Изучите документы, пройдите тесты — и вы готовы к работе."
+                           Style="{StaticResource SubtitleLabel}"
+                           HorizontalTextAlignment="Center"
+                           Margin="6,0,6,0" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Карточка-ссылка на сайт (iOS settings-style row) -->
+            <Border Grid.Row="2" Style="{StaticResource GroupCard}">
+                <Grid Padding="16,14" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                    <Border Grid.Column="0" Style="{StaticResource LeadingDot}">
+                        <Label Text="🔗" FontSize="20" HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                        <Label Text="Официальный сайт" FontSize="16" FontAttributes="Bold" />
+                        <Label Text="dalkhimpharm.ru" Style="{StaticResource SubtitleLabel}" />
+                    </VerticalStackLayout>
+                    <Label Grid.Column="2" Text="›" FontSize="26" TextColor="{StaticResource TextTertiary}" VerticalOptions="Center" />
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding OpenSiteCommand}" />
+                    </Grid.GestureRecognizers>
+                </Grid>
+            </Border>
+
+            <!-- spacer -->
+            <BoxView Grid.Row="3" Color="Transparent" />
+
+            <!-- Кнопка антистресса -->
+            <Button Grid.Row="4"
+                    Text="Снять стресс  ·  мини-игра"
+                    Command="{Binding OpenGameCommand}" />
+        </Grid>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:AppLongChemFarm.Views"
+       x:Class="AppLongChemFarm.AppShell"
+       Title="Дальхимфарм"
+       FlyoutBehavior="Flyout"
+       FlyoutWidth="280">
+
+    <!-- Шапка Flyout-меню -->
+    <Shell.FlyoutHeader>
+        <Grid BackgroundColor="{StaticResource SurfaceColor}" Padding="20,32,20,20" RowSpacing="14"
+              RowDefinitions="Auto,Auto">
+            <Border Grid.Row="0" BackgroundColor="{StaticResource PrimarySoft}"
+                    WidthRequest="56" HeightRequest="56" StrokeThickness="0"
+                    HorizontalOptions="Start">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18" />
+                </Border.StrokeShape>
+                <Image Source="logo.svg" HeightRequest="36" WidthRequest="36" Aspect="AspectFit" />
+            </Border>
+            <VerticalStackLayout Grid.Row="1" Spacing="2">
+                <Label Text="АО «Дальхимфарм»" FontSize="17" FontAttributes="Bold"
+                       TextColor="{StaticResource TextColor}" />
+                <Label Text="Адаптация сотрудника" Style="{StaticResource SubtitleLabel}" />
+            </VerticalStackLayout>
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <!-- Главная -->
+    <FlyoutItem Title="Главная" Route="main">
+        <ShellContent ContentTemplate="{DataTemplate views:MainPage}" />
+    </FlyoutItem>
+
+    <!-- Документы (раскрывающийся список через вложенные ShellContent) -->
+    <FlyoutItem Title="Документы" Route="documents">
+        <ShellContent Title="Все разделы"
+                      Route="documentlist"
+                      ContentTemplate="{DataTemplate views:DocumentListPage}" />
+    </FlyoutItem>
+
+    <!-- Тестирование -->
+    <FlyoutItem Title="Тестирование" Route="quizzes">
+        <ShellContent ContentTemplate="{DataTemplate views:QuizListPage}" />
+    </FlyoutItem>
+
+    <!-- Антистресс-игра -->
+    <FlyoutItem Title="Антистресс" Route="gamemenu">
+        <ShellContent ContentTemplate="{DataTemplate views:GamePage}" />
+    </FlyoutItem>
+
+    <!-- Настройки -->
+    <FlyoutItem Title="Настройки" Route="settings">
+        <ShellContent ContentTemplate="{DataTemplate views:SettingsPage}" />
+    </FlyoutItem>
+
+</Shell>

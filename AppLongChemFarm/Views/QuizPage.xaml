@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AppLongChemFarm.ViewModels"
+             x:Class="AppLongChemFarm.Views.QuizPage"
+             x:DataType="vm:QuizPageViewModel"
+             Title="{Binding Title}">
+
+    <Grid Padding="20,12,20,24" RowSpacing="18"
+          RowDefinitions="Auto,Auto,*,Auto">
+
+        <!-- HUD: прогресс -->
+        <VerticalStackLayout Grid.Row="0" Spacing="8">
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Grid.Column="0" Text="{Binding ProgressText}" Style="{StaticResource CaptionLabel}" />
+                <Label Grid.Column="1" Text="{Binding Title}"        Style="{StaticResource CaptionLabel}" />
+            </Grid>
+            <ProgressBar Progress="{Binding ProgressValue}"
+                         ProgressColor="{StaticResource PrimaryColor}"
+                         BackgroundColor="{StaticResource HairlineColor}"
+                         HeightRequest="4" />
+        </VerticalStackLayout>
+
+        <!-- Вопрос -->
+        <Border Grid.Row="1" Style="{StaticResource Card}" Padding="20,18">
+            <Label Text="{Binding QuestionText}"
+                   FontSize="20" FontAttributes="Bold"
+                   LineHeight="1.3"
+                   TextColor="{StaticResource TextColor}" />
+        </Border>
+
+        <!-- Варианты -->
+        <ScrollView Grid.Row="2">
+            <CollectionView ItemsSource="{Binding Options}" SelectionMode="None">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:AnswerOption">
+                        <Border BackgroundColor="{StaticResource SurfaceColor}"
+                                StrokeThickness="0"
+                                Padding="18,16">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="18" />
+                            </Border.StrokeShape>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:QuizPageViewModel}}, Path=SelectCommand}"
+                                    CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource PrimaryLight}" />
+                                </DataTrigger>
+                            </Border.Triggers>
+
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14" VerticalOptions="Center">
+                                <!-- Радио-индикатор -->
+                                <Border Grid.Column="0"
+                                        WidthRequest="22" HeightRequest="22"
+                                        BackgroundColor="Transparent"
+                                        Stroke="{StaticResource HairlineBrush}"
+                                        StrokeThickness="2"
+                                        VerticalOptions="Center">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="11" />
+                                    </Border.StrokeShape>
+                                    <Border.Triggers>
+                                        <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                                            <Setter Property="BackgroundColor" Value="{StaticResource PrimaryColor}" />
+                                            <Setter Property="Stroke" Value="{StaticResource PrimaryBrush}" />
+                                        </DataTrigger>
+                                    </Border.Triggers>
+                                </Border>
+
+                                <Label Grid.Column="1" Text="{Binding Text}"
+                                       FontSize="16" LineHeight="1.4"
+                                       TextColor="{StaticResource TextColor}"
+                                       VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </ScrollView>
+
+        <Button Grid.Row="3" Text="Далее" Command="{Binding NextCommand}" />
+    </Grid>
+</ContentPage>

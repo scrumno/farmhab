@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AppLongChemFarm.ViewModels"
+             x:Class="AppLongChemFarm.Views.QuizListPage"
+             x:DataType="vm:QuizListViewModel"
+             Title="Тестирование">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,8,20,28" Spacing="16">
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Тестирование" Style="{StaticResource LargeTitle}" />
+                <Label Text="Проверьте, что усвоили материал по каждой теме"
+                       Style="{StaticResource SubtitleLabel}" />
+            </VerticalStackLayout>
+
+            <CollectionView ItemsSource="{Binding Items}" SelectionMode="None">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="20" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:QuizTopicItem">
+                        <Border Style="{StaticResource GroupCard}">
+                            <Grid Padding="16,14" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14"
+                                  RowDefinitions="Auto,Auto" RowSpacing="0">
+                                <Border Grid.RowSpan="2" Grid.Column="0" Style="{StaticResource LeadingDot}">
+                                    <Label Text="{Binding Topic.Icon}" FontSize="20"
+                                           HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Border>
+
+                                <Label Grid.Row="0" Grid.Column="1"
+                                       Text="{Binding Topic.Title}" FontSize="16" FontAttributes="Bold"
+                                       TextColor="{StaticResource TextColor}" />
+                                <Label Grid.Row="1" Grid.Column="1"
+                                       Text="{Binding Topic.Description}" Style="{StaticResource SubtitleLabel}" />
+
+                                <Border Grid.RowSpan="2" Grid.Column="2" Style="{StaticResource Chip}">
+                                    <Label Text="{Binding ProgressText}"
+                                           TextColor="{StaticResource PrimaryDark}"
+                                           FontSize="12" FontAttributes="Bold" />
+                                </Border>
+
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:QuizListViewModel}}, Path=OpenCommand}"
+                                        CommandParameter="{Binding .}" />
+                                </Grid.GestureRecognizers>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AppLongChemFarm.ViewModels"
+             xmlns:m="clr-namespace:AppLongChemFarm.Models"
+             x:Class="AppLongChemFarm.Views.DocumentListPage"
+             x:DataType="vm:DocumentListViewModel"
+             Title="Документы">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,8,20,28" Spacing="24">
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Документы"           Style="{StaticResource LargeTitle}" />
+                <Label Text="Регламенты, инструкции и подготовка к цехам"
+                       Style="{StaticResource SubtitleLabel}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="24"
+                                 BindableLayout.ItemsSource="{Binding Categories}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="m:DocumentCategory">
+                        <VerticalStackLayout Spacing="10">
+
+                            <HorizontalStackLayout Spacing="8" Padding="4,0">
+                                <Label Text="{Binding Icon}" FontSize="18" VerticalOptions="Center" />
+                                <Label Text="{Binding Title}" Style="{StaticResource TitleLabel}" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+
+                            <VerticalStackLayout Spacing="8"
+                                                 BindableLayout.ItemsSource="{Binding Documents}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="m:DocumentItem">
+                                        <Border Style="{StaticResource GroupCard}">
+                                            <Grid Padding="16,14" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                                <Label Grid.Column="0"
+                                                       Text="{Binding Title}" FontSize="15"
+                                                       TextColor="{StaticResource TextColor}"
+                                                       LineBreakMode="WordWrap" />
+                                                <Label Grid.Column="1"
+                                                       Text="›" FontSize="22"
+                                                       TextColor="{StaticResource TextTertiary}" VerticalOptions="Center" />
+                                                <Grid.GestureRecognizers>
+                                                    <TapGestureRecognizer
+                                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DocumentListViewModel}}, Path=OpenDocumentCommand}"
+                                                        CommandParameter="{Binding .}" />
+                                                </Grid.GestureRecognizers>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

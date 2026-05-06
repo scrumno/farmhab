@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AppLongChemFarm.ViewModels"
+             x:Class="AppLongChemFarm.Views.SettingsPage"
+             x:DataType="vm:SettingsViewModel"
+             Title="Настройки">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,8,20,28" Spacing="16">
+
+            <Label Text="Настройки" Style="{StaticResource LargeTitle}" />
+
+            <!-- Секция: прогресс -->
+            <Label Text="ПРОГРЕСС" Style="{StaticResource CaptionLabel}" Margin="6,12,0,0" />
+            <Border Style="{StaticResource GroupCard}">
+                <VerticalStackLayout>
+                    <Grid Padding="16,14" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                        <Border Grid.Column="0" Style="{StaticResource LeadingDot}"
+                                BackgroundColor="#FFF1F0">
+                            <Label Text="↺" FontSize="20" TextColor="#E5484D"
+                                   HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                            <Label Text="Сбросить прогресс" FontSize="16" FontAttributes="Bold" />
+                            <Label Text="Удалит результаты тестов и лучший счёт игры"
+                                   Style="{StaticResource SubtitleLabel}" />
+                        </VerticalStackLayout>
+                        <Label Grid.Column="2" Text="›" FontSize="24"
+                               TextColor="{StaticResource TextTertiary}" VerticalOptions="Center" />
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ResetProgressCommand}" />
+                        </Grid.GestureRecognizers>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="{Binding StatusMessage}"
+                   TextColor="{StaticResource PrimaryColor}"
+                   FontSize="13" Margin="6,0,0,0" />
+
+            <!-- Секция: о приложении -->
+            <Label Text="О ПРИЛОЖЕНИИ" Style="{StaticResource CaptionLabel}" Margin="6,18,0,0" />
+            <Border Style="{StaticResource GroupCard}">
+                <VerticalStackLayout>
+                    <Grid Padding="16,14" ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="Версия" FontSize="16" />
+                        <Label Grid.Column="1" Text="1.0" Style="{StaticResource SubtitleLabel}" />
+                    </Grid>
+                    <BoxView HeightRequest="1" Color="{StaticResource HairlineColor}" Margin="16,0" />
+                    <Grid Padding="16,14" ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="Предприятие" FontSize="16" />
+                        <Label Grid.Column="1" Text="АО «Дальхимфарм»" Style="{StaticResource SubtitleLabel}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

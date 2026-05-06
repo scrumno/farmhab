@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=10.0, user-scalable=yes">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+body { background: #e8e8e8; display: flex; flex-direction: column; align-items: center;
+       padding: 8px 0; overflow-x: hidden; }
+canvas { display: block; margin: 6px auto; box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+         background: #fff; max-width: 100%; }
+#loading { text-align: center; padding: 40px; font-size: 16px; color: #666; }
+#error   { text-align: center; padding: 40px; font-size: 15px; color: #c0392b; }
+</style>
+<script src="pdf.min.js"></script>
+</head>
+<body>
+<div id="viewer">
+    <div id="loading">Загрузка документа...</div>
+</div>
+<script>
+(function() {
+    var scale = 1.6;
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'pdf.worker.min.js';
+
+    function getPdfUrl() {
+        var params = new URLSearchParams(window.location.search);
+        return params.get('pdf') || params.get('url');
+    }
+
+    function loadFromUrl(url) {
+        pdfjsLib.getDocument(url).promise.then(renderAll).catch(showError);
+    }
+
+    function loadFromBase64(b64) {
+        var raw = atob(b64);
+        var buf = new Uint8Array(raw.length);
+        for (var i = 0; i < raw.length; i++) buf[i] = raw.charCodeAt(i);
+        pdfjsLib.getDocument({ data: buf }).promise.then(renderAll).catch(showError);
+    }
+
+    function renderAll(pdf) {
+        var loading = document.getElementById('loading');
+        if (loading) loading.remove();
+        var viewer = document.getElementById('viewer');
+        var chain = Promise.resolve();
+        for (var p = 1; p <= pdf.numPages; p++) {
+            (function(num) {
+                chain = chain.then(function() { return renderPage(pdf, num, viewer); });
+            })(p);
+        }
+    }
+
+    function renderPage(pdf, num, container) {
+        return pdf.getPage(num).then(function(page) {
+            var vp = page.getViewport({ scale: scale });
+            var canvas = document.createElement('canvas');
+            canvas.width  = vp.width;
+            canvas.height = vp.height;
+            canvas.style.width = vp.width + 'px';
+            container.appendChild(canvas);
+            return page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+        });
+    }
+
+    function showError(err) {
+        var viewer = document.getElementById('viewer');
+        var loading = document.getElementById('loading');
+        if (loading) loading.remove();
+        var el = document.createElement('div');
+        el.id = 'error';
+        el.textContent = 'Ошибка загрузки: ' + (err.message || err);
+        viewer.appendChild(el);
+    }
+
+    window.loadPdfFromBase64 = loadFromBase64;
+
+    var pdfUrl = getPdfUrl();
+    if (pdfUrl) loadFromUrl(decodeURIComponent(pdfUrl));
+})();
+</script>
+</body>
+</html>

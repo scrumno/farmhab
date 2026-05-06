@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AppLongChemFarm.ViewModels"
+             xmlns:views="clr-namespace:AppLongChemFarm.Views"
+             x:Class="AppLongChemFarm.Views.GamePage"
+             x:DataType="vm:GameViewModel"
+             Title=""
+             BackgroundColor="{StaticResource SurfaceColor}">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <views:InvertBoolConverter x:Key="InvertBoolConverter" />
+            <views:PillBoundsConverter x:Key="PillBoundsConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid>
+
+        <!-- ===================== ИГРОВОЕ ПОЛЕ (всегда полное) ===================== -->
+        <AbsoluteLayout x:Name="GameField"
+                        BackgroundColor="{StaticResource SurfaceColor}"
+                        SizeChanged="OnFieldSizeChanged"
+                        BindableLayout.ItemsSource="{Binding Pills}">
+            <BindableLayout.ItemTemplate>
+                <DataTemplate x:DataType="vm:FallingPill">
+                    <Image Source="pill_star.svg"
+                           Aspect="AspectFit"
+                           BackgroundColor="Transparent"
+                           AbsoluteLayout.LayoutFlags="None">
+                        <AbsoluteLayout.LayoutBounds>
+                            <MultiBinding Converter="{StaticResource PillBoundsConverter}">
+                                <Binding Path="X" />
+                                <Binding Path="Y" />
+                                <Binding Path="Size" />
+                            </MultiBinding>
+                        </AbsoluteLayout.LayoutBounds>
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:GameViewModel}}, Path=TapCommand}"
+                                CommandParameter="{Binding .}" />
+                        </Image.GestureRecognizers>
+                    </Image>
+                </DataTemplate>
+            </BindableLayout.ItemTemplate>
+        </AbsoluteLayout>
+
+        <!-- ===================== IDLE: HUD-карточка сверху ===================== -->
+        <Border IsVisible="{Binding IsRunning, Converter={StaticResource InvertBoolConverter}}"
+                Style="{StaticResource Card}"
+                Padding="16,12"
+                Margin="20,16,20,0"
+                HorizontalOptions="Fill"
+                VerticalOptions="Start">
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                <VerticalStackLayout Grid.Column="0" Spacing="2" HorizontalOptions="Center">
+                    <Label Text="СЧЁТ"  Style="{StaticResource CaptionLabel}" HorizontalOptions="Center" />
+                    <Label Text="{Binding Score}" FontSize="18" FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryColor}" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="2" HorizontalOptions="Center">
+                    <Label Text="ЛУЧШИЙ" Style="{StaticResource CaptionLabel}" HorizontalOptions="Center" />
+                    <Label Text="{Binding BestScore}" FontSize="18" FontAttributes="Bold"
+                           HorizontalOptions="Center" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="2" Spacing="2" HorizontalOptions="Center">
+                    <Label Text="ВРЕМЯ" Style="{StaticResource CaptionLabel}" HorizontalOptions="Center" />
+                    <Label Text="{Binding TimerText}" FontSize="18" FontAttributes="Bold"
+                           HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Grid>
+        </Border>
+
+        <!-- ===================== IDLE: подсказка по центру ===================== -->
+        <VerticalStackLayout
+            IsVisible="{Binding IsRunning, Converter={StaticResource InvertBoolConverter}}"
+            HorizontalOptions="Center" VerticalOptions="Center"
+            Spacing="12">
+            <Image Source="pill_star.svg" HeightRequest="84" WidthRequest="84" Aspect="AspectFit" />
+            <Label Text="Нажмите «Старт» и ловите таблетки"
+                   Style="{StaticResource SubtitleLabel}"
+                   HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+
+        <!-- ===================== IDLE: кнопки внизу (компактные) ===================== -->
+        <HorizontalStackLayout
+            IsVisible="{Binding IsRunning, Converter={StaticResource InvertBoolConverter}}"
+            HorizontalOptions="Center"
+            VerticalOptions="End"
+            Margin="0,0,0,24"
+            Spacing="10">
+            <Button Text="Старт"
+                    Command="{Binding StartCommand}"
+                    WidthRequest="140" HeightRequest="44"
+                    CornerRadius="22" FontSize="15"
+                    Padding="0" />
+            <Button Text="Стоп"
+                    Style="{StaticResource SoftButton}"
+                    Command="{Binding StopCommand}"
+                    IsEnabled="{Binding IsRunning}"
+                    WidthRequest="120" HeightRequest="44"
+                    CornerRadius="22" FontSize="15"
+                    Padding="0" />
+        </HorizontalStackLayout>
+
+        <!-- ===================== RUNNING: мини-HUD в верхнем-левом углу ===================== -->
+        <Border IsVisible="{Binding IsRunning}"
+                BackgroundColor="{StaticResource SurfaceColor}"
+                StrokeThickness="0"
+                Padding="14,8"
+                Margin="14,14,0,0"
+                HorizontalOptions="Start"
+                VerticalOptions="Start">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="14" />
+            </Border.StrokeShape>
+            <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
+                <Label Text="⏱"      FontSize="14" VerticalOptions="Center" />
+                <Label Text="{Binding TimerText}" FontSize="14" FontAttributes="Bold"
+                       TextColor="{StaticResource TextColor}" VerticalOptions="Center" />
+                <BoxView WidthRequest="1" HeightRequest="14"
+                         Color="{StaticResource HairlineColor}" VerticalOptions="Center" />
+                <Label Text="{Binding Score}" FontSize="14" FontAttributes="Bold"
+                       TextColor="{StaticResource PrimaryColor}" VerticalOptions="Center" />
+                <Label Text="·" Style="{StaticResource CaptionLabel}" VerticalOptions="Center" />
+                <Label Text="{Binding BestScore}" FontSize="13"
+                       TextColor="{StaticResource TextSecondary}" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+        </Border>
+
+        <!-- ===================== RUNNING: плавающая кнопка «Стоп» ===================== -->
+        <Button IsVisible="{Binding IsRunning}"
+                Text="Стоп"
+                Style="{StaticResource SoftButton}"
+                Command="{Binding StopCommand}"
+                HorizontalOptions="End"
+                VerticalOptions="End"
+                Margin="0,0,16,16"
+                WidthRequest="92" HeightRequest="38"
+                CornerRadius="19" FontSize="14"
+                Padding="0" />
+
+    </Grid>
+</ContentPage>
