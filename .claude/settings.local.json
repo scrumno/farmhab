@@ -2,7 +2,20 @@
   "permissions": {
     "allow": [
       "Bash(dotnet build *)",
-      "Bash(dotnet restore *)"
+      "Bash(dotnet restore *)",
+      "Bash(cat)",
+      "Read(//tmp/**)",
+      "Bash(pip install *)",
+      "Bash(python3 -c ' *)",
+      "PowerShell(pip install PyMuPDF 2>&1)",
+      "PowerShell([Environment]::GetFolderPath\\('Desktop'\\))",
+      "Bash(extract-text \"C:\\\\Users\\\\moont\\\\Downloads\\\\СОДЕРЖАНИЕ.docx\")",
+      "Bash(where pandoc *)",
+      "Bash(where python *)",
+      "Bash(where py *)",
+      "Bash(\"C:/Users/moont/AppData/Local/Python/bin/python.exe\" -m pip install defusedxml lxml)",
+      "PowerShell(Get-ChildItem \"C:\\\\Users\\\\moont\\\\OneDrive\\\\Desktop\" | Where-Object { $_.Name -match 'apk|chem|farm|long' -or $_.Extension -eq '.apk' } | Select-Object Name, Length, LastWriteTime)",
+      "Bash(dotnet publish *)"
     ]
   }
 }

@@ -22,11 +22,15 @@
                         BackgroundColor="{StaticResource SurfaceColor}"
                         SizeChanged="OnFieldSizeChanged"
                         BindableLayout.ItemsSource="{Binding Pills}">
+            <AbsoluteLayout.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnFieldTapped" />
+            </AbsoluteLayout.GestureRecognizers>
             <BindableLayout.ItemTemplate>
                 <DataTemplate x:DataType="vm:FallingPill">
                     <Image Source="pill_star.svg"
                            Aspect="AspectFit"
                            BackgroundColor="Transparent"
+                           InputTransparent="True"
                            AbsoluteLayout.LayoutFlags="None">
                         <AbsoluteLayout.LayoutBounds>
                             <MultiBinding Converter="{StaticResource PillBoundsConverter}">
@@ -35,11 +39,6 @@
                                 <Binding Path="Size" />
                             </MultiBinding>
                         </AbsoluteLayout.LayoutBounds>
-                        <Image.GestureRecognizers>
-                            <TapGestureRecognizer
-                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:GameViewModel}}, Path=TapCommand}"
-                                CommandParameter="{Binding .}" />
-                        </Image.GestureRecognizers>
                     </Image>
                 </DataTemplate>
             </BindableLayout.ItemTemplate>
@@ -47,6 +46,7 @@
 
         <!-- ===================== IDLE: HUD-карточка сверху ===================== -->
         <Border IsVisible="{Binding IsRunning, Converter={StaticResource InvertBoolConverter}}"
+                InputTransparent="{Binding IsRunning}"
                 Style="{StaticResource Card}"
                 Padding="16,12"
                 Margin="20,16,20,0"
@@ -74,6 +74,7 @@
         <!-- ===================== IDLE: подсказка по центру ===================== -->
         <VerticalStackLayout
             IsVisible="{Binding IsRunning, Converter={StaticResource InvertBoolConverter}}"
+            InputTransparent="{Binding IsRunning}"
             HorizontalOptions="Center" VerticalOptions="Center"
             Spacing="12">
             <Image Source="pill_star.svg" HeightRequest="84" WidthRequest="84" Aspect="AspectFit" />
@@ -85,6 +86,7 @@
         <!-- ===================== IDLE: кнопки внизу (компактные) ===================== -->
         <HorizontalStackLayout
             IsVisible="{Binding IsRunning, Converter={StaticResource InvertBoolConverter}}"
+            InputTransparent="{Binding IsRunning}"
             HorizontalOptions="Center"
             VerticalOptions="End"
             Margin="0,0,0,24"
@@ -105,6 +107,7 @@
 
         <!-- ===================== RUNNING: мини-HUD в верхнем-левом углу ===================== -->
         <Border IsVisible="{Binding IsRunning}"
+                InputTransparent="True"
                 BackgroundColor="{StaticResource SurfaceColor}"
                 StrokeThickness="0"
                 Padding="14,8"

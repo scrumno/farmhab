@@ -48,6 +48,13 @@ namespace AppLongChemFarm.Views
                 _vm.StopCommand.Execute(null);
         }
 
+        private void OnFieldTapped(object? sender, TappedEventArgs e)
+        {
+            var pos = e.GetPosition(GameField);
+            if (pos is null) return;
+            _vm.TryHitPill(pos.Value.X, pos.Value.Y);
+        }
+
         private void OnFieldSizeChanged(object? sender, EventArgs e)
         {
             if (sender is VisualElement v)

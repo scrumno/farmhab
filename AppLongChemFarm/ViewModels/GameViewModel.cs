@@ -90,6 +90,21 @@ namespace AppLongChemFarm.ViewModels
             await StopRoundAsync();
         }
 
+        public void TryHitPill(double tapX, double tapY)
+        {
+            if (!IsRunning) return;
+            for (int i = Pills.Count - 1; i >= 0; i--)
+            {
+                var p = Pills[i];
+                if (tapX >= p.X && tapX <= p.X + p.Size &&
+                    tapY >= p.Y && tapY <= p.Y + p.Size)
+                {
+                    _ = TapAsync(p);
+                    return;
+                }
+            }
+        }
+
         [RelayCommand]
         private async Task TapAsync(FallingPill? pill)
         {
